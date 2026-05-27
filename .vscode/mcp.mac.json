@@ -1,0 +1,58 @@
+{
+  "servers": {
+    "snowflake": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["${workspaceFolder}/snowflake_mcp_server.py"],
+      "env": {
+        "SNOWFLAKE_ACCOUNT":   "${input:snowflakeAccount}",
+        "SNOWFLAKE_USER":      "${input:snowflakeUser}",
+        "SNOWFLAKE_PASSWORD":  "${input:snowflakePassword}",
+        "SNOWFLAKE_WAREHOUSE": "${input:snowflakeWarehouse}",
+        "SNOWFLAKE_DATABASE":  "${input:snowflakeDatabase}",
+        "SNOWFLAKE_SCHEMA":    "${input:snowflakeSchema}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "snowflakeAccount",
+      "type": "promptString",
+      "description": "Snowflake account identifier (e.g. myorg-myaccount)",
+      "password": false
+    },
+    {
+      "id": "snowflakeUser",
+      "type": "promptString",
+      "description": "Snowflake username",
+      "password": false
+    },
+    {
+      "id": "snowflakePassword",
+      "type": "promptString",
+      "description": "Snowflake password",
+      "password": true
+    },
+    {
+      "id": "snowflakeWarehouse",
+      "type": "promptString",
+      "description": "Snowflake warehouse name",
+      "default": "COMPUTE_WH",
+      "password": false
+    },
+    {
+      "id": "snowflakeDatabase",
+      "type": "promptString",
+      "description": "Snowflake database name",
+      "default": "COURSES",
+      "password": false
+    },
+    {
+      "id": "snowflakeSchema",
+      "type": "promptString",
+      "description": "Snowflake schema name",
+      "default": "SCH_TEROR",
+      "password": false
+    }
+  ]
+}
